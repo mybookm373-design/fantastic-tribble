@@ -2,11 +2,9 @@ package com.smartclass.pro
 
 import android.app.Activity
 import android.os.Bundle
-import android.graphics.Color
+import android.content.Intent
 import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.Button
+import android.widget.*
 
 class MainActivity : Activity() {
 
@@ -17,21 +15,12 @@ class MainActivity : Activity() {
         layout.orientation = LinearLayout.VERTICAL
         layout.gravity = Gravity.CENTER
         layout.setPadding(24, 30, 24, 30)
-        layout.setBackgroundColor(Color.WHITE)
 
         val title = TextView(this)
         title.text = "SMART CLASS PRO"
         title.textSize = 30f
-        title.setTextColor(Color.rgb(20, 65, 120))
         title.gravity = Gravity.CENTER
-
         layout.addView(title)
-
-        val subtitle = TextView(this)
-        subtitle.text = "ЭЛЕКТРОНИИ ЖУРНАЛИ МАКТАБ"
-        subtitle.textSize = 16f
-        subtitle.gravity = Gravity.CENTER
-        layout.addView(subtitle)
 
         val buttons = listOf(
             "Синфҳо",
@@ -45,6 +34,24 @@ class MainActivity : Activity() {
         buttons.forEach { name ->
             val button = Button(this)
             button.text = name
+
+            button.setOnClickListener {
+                when (name) {
+                    "Синфҳо" ->
+                        startActivity(Intent(this, ClassesActivity::class.java))
+
+                    "Хонандагон" ->
+                        startActivity(Intent(this, StudentsActivity::class.java))
+
+                    else ->
+                        Toast.makeText(
+                            this,
+                            "Қисм дар ҳоли сохтан аст",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                }
+            }
+
             layout.addView(button)
         }
 
