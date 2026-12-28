@@ -16,7 +16,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-        </activity>
+        </activity><activity
+    android:name=".ClassesActivity"
+    android:exported="false" />
+
+<activity
+    android:name=".StudentsActivity"
+    android:exported="false" />
 
     </application>
 </manifest>
