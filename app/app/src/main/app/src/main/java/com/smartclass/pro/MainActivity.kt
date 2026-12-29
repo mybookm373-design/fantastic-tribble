@@ -42,7 +42,8 @@ class MainActivity : Activity() {
 
                     "Хонандагон" ->
                         startActivity(Intent(this, StudentsActivity::class.java))
-
+"Журнали баҳоҳо" ->
+    startActivity(Intent(this, JournalActivity::class.java))
                     else ->
                         Toast.makeText(
                             this,
