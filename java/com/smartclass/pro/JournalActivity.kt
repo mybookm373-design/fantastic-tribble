@@ -1,0 +1,1 @@
+JournalActivity.kt-
